@@ -23,7 +23,7 @@ public class LoginController {
             if(password.length()<6){model.addAttribute("error","Password must contain at least 6 characters");return "register";}
             if(userDAO.register(name,email,password,role)){model.addAttribute("message","Registration successful. Please log in.");return "login";}
             model.addAttribute("error","Email is already registered");return "register";
-        }catch(Exception e){model.addAttribute("error","Registration failed. Check database setup.");return "register";}
+        }catch(Exception e){e.printStackTrace(); model.addAttribute("error","Registration failed. Check the Tomcat console for the exact database error.");return "register";}
     }
     @GetMapping("/logout") public String logout(HttpSession session){session.invalidate();return "redirect:/login";}
 }
