@@ -12,6 +12,7 @@ public class DBConnection {
             if (in == null) throw new IllegalStateException("Create src/main/resources/db.properties using db.properties.example");
             p.load(in);
         }
+        Class.forName("com.mysql.cj.jdbc.Driver");
         return DriverManager.getConnection(p.getProperty("db.url"), p.getProperty("db.username"), p.getProperty("db.password"));
     }
 }
