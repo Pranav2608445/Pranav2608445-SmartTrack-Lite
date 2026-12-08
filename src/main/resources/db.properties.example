@@ -1,0 +1,3 @@
+db.url=jdbc:mysql://localhost:3306/smarttrack_lite?useSSL=false&serverTimezone=UTC
+db.username=root
+db.password=CHANGE_ME
