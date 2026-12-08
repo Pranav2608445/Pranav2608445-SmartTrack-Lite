@@ -17,7 +17,7 @@ public class JobDAO {
         String sql="INSERT INTO jobs(recruiter_id,company_name,job_title,description,min_cgpa,branch,deadline) VALUES(?,?,?,?,?,?,?)";
         try(Connection c=DBConnection.getConnection(); PreparedStatement ps=c.prepareStatement(sql)){
             ps.setInt(1,recruiterId); ps.setString(2,company); ps.setString(3,title); ps.setString(4,description); ps.setDouble(5,cgpa); ps.setString(6,branch);
-            if(deadline==null || deadline.isBlank()) ps.setNull(7,Types.DATE); else ps.setDate(7,Date.valueOf(deadline));
+            if(deadline==null || deadline.isBlank()) ps.setNull(7,Types.DATE); else ps.setDate(7,java.sql.Date.valueOf(deadline));
             ps.executeUpdate();
         }
     }
